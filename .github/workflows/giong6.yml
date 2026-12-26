@@ -1,0 +1,20 @@
+name: giong6
+on:
+  push:
+    paths: ['.github/workflows/giong6.yml']
+permissions:
+  contents: write
+jobs:
+  doc:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          pip install -q edge-tts && mkdir -p tieng6
+          f() { for i in 1 2 3 4 5 6 7 8; do timeout 20 edge-tts -v vi-VN-NamMinhNeural --rate=+8% --pitch=+12Hz -t "$2" --write-media /tmp/$1.mp3 && cp /tmp/$1.mp3 tieng6/ && return; sleep 1; done; }
+          f d00 "Chào bạn! Đây là Tiếng Trung Quang Hoa, nơi bạn tự học tiếng Trung thật vui, ngay trên máy tính!" &
+          f d02 "Menu nằm ngay bên trái! Bấm một cái là tới đúng mục bạn cần, gọn gàng lắm!" &
+          f d02b "Menu nằm ngay bên trái, bấm một cái là tới đúng mục bạn cần!" &
+          wait
+          git config user.name giong && git config user.email giong@users.noreply.github.com
+          git add -A && git commit -m "Them giong doc" && git pull --rebase && git push
