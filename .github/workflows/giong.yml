@@ -1,0 +1,61 @@
+name: giong-doc
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+jobs:
+  tao:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install edge-tts==7.*
+      - run: |
+          cat > /tmp/lines.json <<'EOF'
+          [
+          ["a00", "Chào bạn! Đây là Tiếng Trung Quang Hoa, nơi bạn tự học tiếng Trung thật vui, ngay trên điện thoại!"],
+          ["a01", "Mở Trang chủ là thấy ngay lối vào từng mục, ô tra từ nhanh, và từ nên biết mỗi ngày!"],
+          ["a02", "Chạm ba gạch ở góc trái nào! Tất cả các mục nằm gọn trong một menu."],
+          ["a03", "Vào Giáo trình, bạn đi từ kiến thức nền tảng, rồi lên từng cấp, học tới đâu chắc tới đó!"],
+          ["a05", "Ôn tập mà vui như chơi! Có trắc nghiệm, có Mưa chữ, có cả Đập chuột nữa!"],
+          ["a06", "Sắp thi HSK? Vào Luyện thi, chọn thi thật, hoặc ôn từng phần nhé!"],
+          ["a07", "Gặp chữ lạ? Đã có Từ điển! Bạn gõ chữ, chụp ảnh, nói, viết tay hay ghép bộ thủ đều được!"],
+          ["a08", "Ngữ pháp xếp theo từng cấp, có công thức và câu ví dụ, dễ nhớ lắm!"],
+          ["a09", "Thành ngữ, tục ngữ có hàng trăm câu hay, kèm phiên âm và nghĩa tiếng Việt!"],
+          ["a10", "Kho tài liệu gom file học vào một chỗ, gõ tên là tìm thấy ngay!"],
+          ["a11", "Muốn đổi không khí? Vào Giải trí, đọc báo và nghe podcast tiếng Trung thôi!"],
+          ["a12", "Học đều mỗi ngày, cộng điểm chăm chỉ, và cùng nhau leo lên Bảng xếp hạng nào!"],
+          ["a13", "Còn trong Cài đặt, bạn tự chỉnh sáng tối, cỡ chữ, phiên âm và giọng đọc theo ý mình!"],
+          ["a14", "Đăng ký miễn phí bằng số điện thoại hoặc Google, rồi vào học cùng Quang Hoa nhé! Hẹn gặp bạn tại tiếng Trung Quang Hoa chấm com!"],
+          ["b00", "Bạn muốn mở Tiếng Trung Quang Hoa như một App? Dễ lắm, không cần tải từ cửa hàng ứng dụng đâu! Cùng làm nào!"],
+          ["b01", "Với iPhone, bạn mở Safari, rồi vào tiếng Trung Quang Hoa chấm com."],
+          ["b02", "Chạm nút Chia sẻ. Nếu chưa thấy, bạn chạm nút menu cạnh thanh địa chỉ, rồi chọn Chia sẻ nhé!"],
+          ["b03", "Kéo danh sách xuống, chọn Thêm vào màn hình chính."],
+          ["b04", "Bật dòng Mở dưới dạng ứng dụng web, rồi chạm Thêm. Xong!"],
+          ["b05", "Tèn ten! Biểu tượng Quang Hoa đã nằm trên màn hình. Chạm vào là học ngay!"],
+          ["b06", "Còn với Android, bạn mở Chrome, rồi cũng vào tiếng Trung Quang Hoa chấm com."],
+          ["b07", "Chạm ba chấm ở góc trên, chọn Cài đặt và tạo lối tắt. Có máy thì ghi là Thêm vào màn hình chính."],
+          ["b08", "Tiếp theo, chọn Cài đặt, rồi làm theo hướng dẫn trên màn hình."],
+          ["b09", "Vậy là xong! Trang đã nằm cạnh các App khác, chạm một cái là mở!"],
+          ["b10", "Mẹo nhỏ nhé: nếu mở đường dẫn từ Zalo hay Facebook, bạn chuyển sang Safari hoặc Chrome trước đã. Chúc bạn học thật vui!"]
+          ]
+          EOF
+          cat > /tmp/g.py <<'EOF'
+          import json, asyncio, os, edge_tts
+          L = json.load(open('/tmp/lines.json'))
+          V = dict(nm=('vi-VN-NamMinhNeural', '+8%', '+12Hz'), an=('en-US-AndrewMultilingualNeural', '+4%', '+0Hz'), br=('en-US-BrianMultilingualNeural', '+4%', '+0Hz'), re=('fr-FR-RemyMultilingualNeural', '+4%', '+0Hz'))
+          async def one(v, k, t):
+              n, r, p = V[v]; os.makedirs('tieng/' + v, exist_ok=True)
+              for i in range(5):
+                  try:
+                      await edge_tts.Communicate(t, n, rate=r, pitch=p).save(f'tieng/{v}/{k}.mp3'); return
+                  except Exception as e:
+                      print(v, k, i, e); await asyncio.sleep(3)
+          async def main():
+              for v in V:
+                  for k, t in L: await one(v, k, t)
+          asyncio.run(main())
+          EOF
+          python /tmp/g.py
+      - run: |
+          git config user.name github-actions && git config user.email github-actions@users.noreply.github.com
+          git add tieng && git commit -m "Giong doc" && git push
