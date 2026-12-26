@@ -1,0 +1,20 @@
+name: giong-doc-5
+on:
+  push:
+    paths: ['.github/workflows/giong5.yml']
+permissions:
+  contents: write
+jobs:
+  tao:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install edge-tts && mkdir -p tieng5
+      - run: |
+          f() { for i in 1 2 3 4 5 6 7 8; do timeout 20 edge-tts -v vi-VN-NamMinhNeural --rate=+8% --pitch=+12Hz -t "$2" --write-media /tmp/$1.mp3 && cp /tmp/$1.mp3 tieng5/ && return; sleep 1; done; }
+          f acd "Mới có thêm phần Học theo chủ đề! Bốn mươi tám chủ đề gần gũi, học từ qua tranh, xem thẻ từ, rồi chơi đố vui nhé!" &
+          f acd2 "Học theo chủ đề có bốn mươi tám chủ đề gần gũi, học từ qua tranh, xem thẻ từ, rồi chơi đố vui nhé!" &
+          wait
+          git config user.name github-actions && git config user.email github-actions@users.noreply.github.com
+          git add tieng5 && git commit -m "Giong doc 5" && git pull --rebase && git push
