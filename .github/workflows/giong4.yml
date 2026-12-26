@@ -1,0 +1,21 @@
+name: giong-doc-4
+on:
+  push:
+    paths: ['.github/workflows/giong4.yml']
+permissions:
+  contents: write
+jobs:
+  tao:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install edge-tts && mkdir -p tieng4
+      - run: |
+          f() { for i in 1 2 3 4 5 6 7 8; do timeout 20 edge-tts -v vi-VN-NamMinhNeural --rate=+8% --pitch=+12Hz -t "$2" --write-media /tmp/$1.mp3 && cp /tmp/$1.mp3 tieng4/ && return; sleep 1; done; }
+          f a07 "Gặp chữ lạ? Từ điển có hơn mười hai nghìn từ! Bạn gõ chữ, chụp ảnh, nói, viết tay hay ghép bộ thủ đều được!" &
+          f a08 "Ngữ pháp có hơn một nghìn một trăm điểm, xếp theo từng cấp, có công thức và câu ví dụ, dễ nhớ lắm!" &
+          f a09 "Rồi còn năm trăm sáu mươi lăm thành ngữ, sáu mươi ba tục ngữ, và một trăm hai mươi tám cụm từ cố định, kèm nghĩa tiếng Việt nữa!" &
+          wait
+          git config user.name github-actions && git config user.email github-actions@users.noreply.github.com
+          git add tieng4 && git commit -m "Giong doc 4" && git pull --rebase && git push
