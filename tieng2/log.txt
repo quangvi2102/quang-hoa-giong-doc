@@ -1,0 +1,40 @@
+nm b02 0 ConnectionClosedBeforeAudio('The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the ser
+nm b06 0 ConnectionClosedBeforeAudio('The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the ser
+nm b07 0 ConnectionClosedBeforeAudio('The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the ser
+nm b06 1 ConnectionClosedBeforeAudio('The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the ser
+nm b10 0 ConnectionClosedBeforeAudio('The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the ser
+an a00 0 ConnectionClosedBeforeAudio('The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the ser
+an a05 0 ConnectionClosedBeforeAudio('The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the ser
+an a07 0 ConnectionClosedBeforeAudio('The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the ser
+an a05 1 ConnectionClosedBeforeAudio('The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the ser
+an a09 0 ConnectionClosedBeforeAudio('The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the ser
+an a10 0 ConnectionClosedBeforeAudio('The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the ser
+nm b10 1 TimeoutError()
+an a12 0 ConnectionClosedBeforeAudio('The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the ser
+an a11 0 ConnectionClosedBeforeAudio('The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the ser
+an a07 1 TimeoutError()
+an a14 0 ConnectionClosedBeforeAudio('The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the ser
+an b00 0 ConnectionClosedBeforeAudio('The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the ser
+an a07 2 ConnectionClosedBeforeAudio('The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the ser
+an b01 0 ConnectionClosedBeforeAudio('The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the ser
+an b02 0 ConnectionClosedBeforeAudio('The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the ser
+an a14 1 ConnectionClosedBeforeAudio('The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the ser
+an b00 1 ConnectionClosedBeforeAudio('The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the ser
+an b03 0 ConnectionClosedBeforeAudio('The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the ser
+an b01 1 ConnectionClosedBeforeAudio('The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the ser
+an b02 1 ConnectionClosedBeforeAudio('The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the ser
+an a14 2 ConnectionClosedBeforeAudio('The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the ser
+an b00 2 ConnectionClosedBeforeAudio('The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the ser
+an b04 0 ConnectionClosedBeforeAudio('The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the ser
+an b03 1 ConnectionClosedBeforeAudio('The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the ser
+an a14 3 ConnectionClosedBeforeAudio('The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the ser
+an b04 1 ConnectionClosedBeforeAudio('The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the ser
+an b03 2 ConnectionClosedBeforeAudio('The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the ser
+an b07 0 ConnectionClosedBeforeAudio('The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the ser
+an b04 2 ConnectionClosedBeforeAudio('The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the ser
+an b08 0 ConnectionClosedBeforeAudio('The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the ser
+an b03 3 ConnectionClosedBeforeAudio('The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the ser
+an b10 0 ConnectionClosedBeforeAudio('The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the ser
+an b07 1 ConnectionClosedBeforeAudio('The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the ser
+an b08 1 ConnectionClosedBeforeAudio('The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the ser
+xong 25
