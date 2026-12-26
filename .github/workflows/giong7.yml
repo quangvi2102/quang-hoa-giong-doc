@@ -1,0 +1,31 @@
+name: giong7
+on:
+  push:
+    paths: ['.github/workflows/giong7.yml']
+permissions:
+  contents: write
+jobs:
+  doc:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          pip install -q edge-tts && mkdir -p tieng7
+          f() { for i in 1 2 3 4 5 6 7 8; do timeout 20 edge-tts -v vi-VN-NamMinhNeural --rate=+10% --pitch=+12Hz -t "$2" --write-media /tmp/$1.mp3 && cp /tmp/$1.mp3 tieng7/ && return; sleep 1; done; }
+          f e00 "Chào bạn! Tự học tiếng Trung thật vui, cùng Tiếng Trung Quang Hoa nhé!" &
+          f e01 "Trang chủ có lối vào từng mục, tra từ nhanh, và từ nên biết mỗi ngày!" &
+          f e03 "Giáo trình có đủ HSK ba chấm không, Giáo trình Hán ngữ, Khẩu ngữ, và Đương Đại!" &
+          f e05 "Học theo chủ đề có bốn mươi tám chủ đề, học qua tranh, thẻ từ và đố vui!" &
+          f e06 "Ôn tập như chơi, với trắc nghiệm, Mưa chữ, và Đập chuột!" &
+          f e07 "Luyện thi HSK, có thi thật, và ôn từng phần!" &
+          f e08 "Từ điển có hơn mười hai nghìn từ, gõ chữ, chụp ảnh, nói hay viết tay đều tra được!" &
+          f e09 "Ngữ pháp có hơn một nghìn một trăm điểm, kèm công thức và ví dụ!" &
+          f e10 "Thêm hơn bảy trăm năm mươi câu thành ngữ, tục ngữ, và cụm từ cố định!" &
+          f e11 "Kho tài liệu, tìm file thật nhanh!" &
+          f e12 "Giải trí thì đọc báo, nghe podcast tiếng Trung!" &
+          f e13 "Học đều mỗi ngày, để leo lên Bảng xếp hạng!" &
+          f e14 "Cài đặt thì tự chỉnh theo ý bạn!" &
+          f e15 "Đăng ký miễn phí tại tiếng Trung Quang Hoa chấm com nhé!" &
+          wait
+          git config user.name giong && git config user.email giong@users.noreply.github.com
+          git add -A && git commit -m "Them giong doc" && git pull --rebase && git push
