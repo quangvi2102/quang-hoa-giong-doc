@@ -1,0 +1,31 @@
+name: giong-doc-3
+on:
+  push:
+    paths: ['.github/workflows/giong3.yml']
+permissions:
+  contents: write
+jobs:
+  tao:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install edge-tts
+      - run: |
+          mkdir -p tieng3
+          cat > /tmp/g.py <<'EOF'
+          import asyncio, edge_tts
+          L = dict(a04='Trang đang có bốn bộ sách: HSK ba chấm không, Giáo trình Hán ngữ, Khẩu ngữ, và Đương Đại!', a04b='Các bộ sách đang có trên trang: HSK ba chấm không, Giáo trình Hán ngữ, Khẩu ngữ, và Đương Đại!')
+          async def one(k, t):
+              for i in range(8):
+                  try:
+                      await asyncio.wait_for(edge_tts.Communicate(t, 'vi-VN-NamMinhNeural', rate='+8%', pitch='+12Hz').save(f'tieng3/{k}.mp3'), 20); return
+                  except Exception as e:
+                      print(k, i, repr(e)[:150], flush=True); await asyncio.sleep(1)
+          async def main():
+              await asyncio.gather(*[one(k, t) for k, t in L.items()])
+          asyncio.run(main())
+          EOF
+          python -u /tmp/g.py
+          git config user.name github-actions && git config user.email github-actions@users.noreply.github.com
+          git add tieng3 && git commit -m "Giong doc 3" && git pull --rebase && git push
