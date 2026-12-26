@@ -1,0 +1,38 @@
+name: giong-doc-2
+on:
+  push:
+    paths: ['.github/workflows/giong2.yml']
+permissions:
+  contents: write
+jobs:
+  tao:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install edge-tts
+      - run: |
+          cat > /tmp/g.py <<'EOF'
+          import json, asyncio, os, re, edge_tts
+          s = open('.github/workflows/giong.yml', encoding='utf-8').read()
+          L = [json.loads(m) for m in re.findall(r'^\s*(\["[ab]\d\d", ".*?"\]),?$', s, re.M)]
+          V = dict(nm=('vi-VN-NamMinhNeural', '+8%', '+12Hz'), an=('en-US-AndrewMultilingualNeural', '+4%', '+0Hz'), br=('en-US-BrianMultilingualNeural', '+4%', '+0Hz'), re=('fr-FR-RemyMultilingualNeural', '+4%', '+0Hz'))
+          log = open('/tmp/log.txt', 'w'); sem = asyncio.Semaphore(6)
+          async def one(v, k, t):
+              n, r, p = V[v]; os.makedirs('tieng2/' + v, exist_ok=True)
+              async with sem:
+                  for i in range(4):
+                      try:
+                          await asyncio.wait_for(edge_tts.Communicate(t, n, rate=r, pitch=p).save(f'tieng2/{v}/{k}.mp3'), 25); return
+                      except Exception as e:
+                          print(v, k, i, repr(e)[:200], file=log, flush=True); await asyncio.sleep(1)
+          async def main():
+              await asyncio.gather(*[one(v, k, t) for v in V for k, t in L])
+          asyncio.run(main())
+          print('xong', len(L), file=log, flush=True)
+          EOF
+          timeout 300 python -u /tmp/g.py || true
+          mkdir -p tieng2; cp /tmp/log.txt tieng2/; cat /tmp/log.txt | head -50
+      - run: |
+          git config user.name github-actions && git config user.email github-actions@users.noreply.github.com
+          git add tieng2 && git commit -m "Giong doc 2" && git pull --rebase && git push
